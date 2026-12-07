@@ -1,6 +1,6 @@
 # Metro Operations
 
-**Public dashboard:** Deployment pending. The local dashboard opens at [http://localhost:8501](http://localhost:8501).
+**Public dashboard:** [Open Metro Operations](https://metro-stream-nada-ali.northcentralus.cloudapp.azure.com/)
 
 Metro Operations simulates a dispatcher monitoring passenger crowding and train headways across six stations on three lines. Station-specific baselines, gradual demand changes, and multi-reading disruptions produce correlated telemetry. The generator emits one event per second and runs until stopped.
 
@@ -42,4 +42,4 @@ The dashboard displays stored events, reporting stations, mean headway, and acti
 
 ## Deploy to Azure
 
-On an Ubuntu VM with Docker and the Compose plugin, clone the repository and start the stack with `DASHBOARD_BIND=0.0.0.0 docker compose up -d --build`. Allow inbound TCP 8501 in the VM network security group and use the VM's public IP or DNS name at port 8501. Kafka and SQLite stay on the VM. Once verified from a separate browser, replace the deployment status above with the public URL.
+The public demo runs on an Ubuntu Azure VM using the same Docker Compose stack. A Caddy reverse proxy serves HTTPS and forwards traffic to Streamlit on localhost. The public network rule allows HTTP for certificate validation and redirects, and HTTPS for dashboard traffic. Kafka and SQLite stay on the VM.
